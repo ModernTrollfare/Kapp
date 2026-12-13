@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "micromambaVersion": "2.8.1-0",
+  "platforms": {
+    "win32-x64": {
+      "condaPlatform": "win-64",
+      "condaLockFile": "runtime-win-64.conda.lock",
+      "pipLockFile": "runtime-win-64.pip.lock",
+      "binaryName": "micromamba.exe",
+      "url": "https://github.com/mamba-org/micromamba-releases/releases/download/2.8.1-0/micromamba-win-64.exe",
+      "sha256": "8a51f88ec02600488ea20c3acd93fbd4da6c0f03fc499aa53fd234c6749b94b0"
+    },
+    "darwin-arm64": {
+      "condaPlatform": "osx-arm64",
+      "condaLockFile": "runtime-osx-arm64.conda.lock",
+      "pipLockFile": "runtime-osx-arm64.pip.lock",
+      "binaryName": "micromamba",
+      "url": "https://github.com/mamba-org/micromamba-releases/releases/download/2.8.1-0/micromamba-osx-arm64",
+      "sha256": "de71a646b73af92dd663e6ddc78993a6a4d47ea28b5d8908c3cc2b9c3077e528"
+    }
+  }
+}

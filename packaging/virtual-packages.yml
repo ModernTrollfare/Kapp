@@ -1,0 +1,10 @@
+subdirs:
+  win-64:
+    packages:
+      __win: "0"
+      __archspec: "1 x86_64"
+  osx-arm64:
+    packages:
+      __unix: "0"
+      __osx: "13.0"
+      __archspec: "1 arm64"

@@ -1,0 +1,59 @@
+{
+  "_README": [
+    "Kapp user configuration. Changes take effect after Kapp is fully restarted.",
+    "Windows: %APPDATA%\\Kapp\\config.json",
+    "macOS: ~/Library/Application Support/Kapp/config.json",
+    "Unknown settings and invalid values stop startup with a diagnostic instead of being ignored."
+  ],
+  "schemaVersion": 1,
+  "inference": {
+    "_providerValues": ["auto", "dml", "coreml", "cpu"],
+    "_note": "auto selects DirectML on Windows and CoreML on Apple Silicon when available.",
+    "adaptiveEnabled": true,
+    "maximumContextSeconds": 20.0,
+    "baselineWindowSeconds": 2.0,
+    "fixedOverlapSeconds": 1.0,
+    "provider": "auto",
+    "warningThresholdMs": 750.0,
+    "failureThresholdMs": 1000.0
+  },
+  "playback": {
+    "_audioModeValues": ["cleaned", "original"],
+    "_note": "frontendBufferSeconds targets the browser MSE audio buffer after playback begins; received MPEG-TS remains buffered before demuxing.",
+    "audioMode": "cleaned",
+    "frontendBufferSeconds": 1.0,
+    "vlcFullscreen": true,
+    "randomPlayback": false,
+    "lyricsEnabled": true
+  },
+  "video": {
+    "_mediaInputModeValues": ["ytdlp-pipe", "direct"],
+    "maximumHeight": 1080,
+    "realtimeInput": false,
+    "mediaInputMode": "ytdlp-pipe"
+  },
+  "audio": {
+    "_vocalRemovalModelValues": ["strong", "standard"],
+    "_note": "strong uses UVR-MDX-NET-Inst_HQ_3; standard uses UVR_MDXNET_KARA_2. Model changes require a full Kapp restart. Bitrates use FFmpeg notation such as 192k or 2M.",
+    "vocalRemovalModel": "strong",
+    "cleanedBitrate": "192k",
+    "originalBitrate": "192k",
+    "pipeLeadSeconds": 1.0
+  },
+  "streaming": {
+    "_note": "Advanced queue and timeout tuning. Defaults are recommended for normal use.",
+    "inputQueueChunks": 4096,
+    "outputQueueChunks": 64,
+    "audioPipeQueueChunks": 8,
+    "audioSourceQueueChunks": 512,
+    "ffmpegInputQueuePackets": 4096,
+    "consumerTimeoutSeconds": 45.0,
+    "mediaStartTimeoutSeconds": 45.0,
+    "muxerShutdownTimeoutSeconds": 15.0
+  },
+  "updates": {
+    "_ytDlpChannelValues": ["nightly", "stable"],
+    "ytDlpEnabled": true,
+    "ytDlpChannel": "nightly"
+  }
+}

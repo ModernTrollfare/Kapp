@@ -1,0 +1,8 @@
+* text=auto
+*.sh text eol=lf
+# Kapp hashes the raw lockfile bytes to identify the installed runtime.
+packaging/locks/*.lock -text
+# Packaging checks the original FFmpeg license byte for byte.
+licenses/FFmpeg-LGPL-2.1.txt -text
+*.png binary
+*.ico binary

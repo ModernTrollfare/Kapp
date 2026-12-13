@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "electron": {
+    "version": "43.1.0",
+    "chromiumVersion": "150.0.7871.47",
+    "ffmpegRevision": "ad41607c61898cf7150e0fb20fe4bbabd44922a3",
+    "buildInstructions": "https://github.com/electron/electron/blob/v43.1.0/docs/development/build-instructions-gn.md"
+  },
+  "ffmpeg": {
+    "revision": "38b88335f99e76ed89ff3c93f877fdefce736c13",
+    "license": "LGPL-2.1-or-later"
+  },
+  "ytdlp": {
+    "version": "2026.10.29.232701",
+    "revision": "b77c9304e1c4220cca450c583491904daf8455af",
+    "platforms": {
+      "win32-x64": {
+        "url": "https://github.com/yt-dlp/yt-dlp-nightly-builds/releases/download/2026.10.29.232701/yt-dlp.exe",
+        "sha256": "738eb6db13e9f7887924c6857306999ff674ee4fa74cb38879ed8dacc1c137b6",
+        "executableSha256": "738eb6db13e9f7887924c6857306999ff674ee4fa74cb38879ed8dacc1c137b6"
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/yt-dlp/yt-dlp-nightly-builds/releases/download/2026.10.29.232701/yt-dlp_macos.zip",
+        "sha256": "436ccbed1335be1619129637aac034482f59b50160311ee5901bce9c0e33990d",
+        "executableSha256": "eda227bbae02789f7917189f9c435f62cd3c29c33383887a7817415155aebcf5"
+      }
+    },
+    "windowsPyInstallerRevision": "70fc17210920bce17f4ab09bbf8104b0dbd45338"
+  },
+  "sources": [
+    {
+      "file": "brotli-1.2.1.tar.gz",
+      "url": "https://files.pythonhosted.org/packages/cf/81/1546c983678a9b4e77cb4718eaedd1b2caf24a6cdbf1eb8775938d22aff7/brotli-1.2.1.tar.gz",
+      "sha256": "02b2f7b5a83485efe448a44ddf7983def05c3bb1dcf917d4f7154070260e13de",
+      "bytes": 7389447,
+      "component": "brotli",
+      "version": "1.2.1"
+    },
+    {
+      "file": "brotlicffi-1.2.1.0.tar.gz",
+      "url": "https://files.pythonhosted.org/packages/92/8b/10c6c4bac3a7d292707c9b879b8b3bb7f6c8ca5db5e6dff559bd9d59d45e/brotlicffi-1.2.1.0.tar.gz",
+      "sha256": "5d0b89e959f643aab4c58c15c06e1e87b6f6605e5e88c3c1c28f5ce1c58c4e5f",
+      "bytes": 479661,
+      "component": "brotlicffi",
+      "version": "1.2.1.0"
+    },
+    {
+      "file": "certifi-2026.10.23.tar.gz",
+      "url": "https://files.pythonhosted.org/packages/fd/11/b524cbd9bbdaca58608e4cf4053fd463417549e1959fa8d3aa18319f9555/certifi-2026.10.23.tar.gz",
+      "sha256": "a9895e6e2758b371e0545e321a3a8fd1fcfd9829ada8824a936dfb16aaaf36cd",
+      "bytes": 136225,
+      "component": "certifi",
+      "version": "2026.10.23"
+    },
+    {
+      "file": "charset_normalizer-3.5.2.tar.gz",
+      "url": "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz",
+      "sha256": "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef",
+      "bytes": 172659,
+      "component": "charset-normalizer",
+      "version": "3.5.2"
+    },
+    {
+      "file": "idna-3.20.tar.gz",
+      "url": "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz",
+      "sha256": "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44",
+      "bytes": 216463,
+      "component": "idna",
+      "version": "3.20"
+    },
+    {
+      "file": "mutagen-1.48.1.tar.gz",
+      "url": "https://files.pythonhosted.org/packages/df/70/1675da133ea92227da41bf5b24e1c66be597ff736a1533ade41da986852f/mutagen-1.48.1.tar.gz",
+      "sha256": "8f95637ab9f6f305cec6bd1294e197debe207998e3e068596563c74f86b0a173",
+      "bytes": 1276978,
+      "component": "mutagen",
+      "version": "1.48.1"
+    },
+    {
+      "file": "pycparser-3.11.tar.gz",
+      "url": "https://files.pythonhosted.org/packages/da/a8/c5fdbeee588bb8ada9458774f43adf1bdd30bd59157055142183e769a024/pycparser-3.11.tar.gz",
+      "sha256": "d875f09c3507d00e1aba0eecc6dcadc1352f30fff09dc6bff2f1c2935e97c2bc",
+      "bytes": 113796,
+      "component": "pycparser",
+      "version": "3.11"
+    },
+    {
+      "file": "pycryptodomex-3.24.1.tar.gz",
+      "url": "https://files.pythonhosted.org/packages/f4/e7/50e72301e32acb73a314e663c2014e1ddefc019d5f434ff14ec89861d664/pycryptodomex-3.24.1.tar.gz",
+      "sha256": "09081666ffc599976c0b8b29caf2cf82212c0f05bed233c8f8ed53e4f6e1d356",
+      "bytes": 4934627,
+      "component": "pycryptodomex",
+      "version": "3.24.1"
+    },
+    {
+      "file": "requests-2.34.2.tar.gz",
+      "url": "https://files.pythonhosted.org/packages/ac/c3/e2a2b89f2d3e2179abd6d00ebd70bff6273f37fb3e0cc209f48b39d00cbf/requests-2.34.2.tar.gz",
+      "sha256": "f288924cae4e29463698d6d60bc6a4da69c89185ad1e0bcc4104f584e960b9ed",
+      "bytes": 142856,
+      "component": "requests",
+      "version": "2.34.2"
+    },
+    {
+      "file": "urllib3-2.8.0.tar.gz",
+      "url": "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz",
+      "sha256": "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63",
+      "bytes": 458972,
+      "component": "urllib3",
+      "version": "2.8.0"
+    },
+    {
+      "file": "websockets-17.3.tar.gz",
+      "url": "https://files.pythonhosted.org/packages/30/4b/4692be6d5bf739ed049b3813901c42091f8c054df89d5c089343823dea0d/websockets-17.3.tar.gz",
+      "sha256": "1c7dd93a1c9f89297471493674b1fc1d9467cafd45374f2172213046bdb3a329",
+      "bytes": 188878,
+      "component": "websockets",
+      "version": "17.3"
+    },
+    {
+      "file": "yt_dlp_ejs-0.8.0.tar.gz",
+      "url": "https://files.pythonhosted.org/packages/d3/e6/cceb9530e8f4e5940f6f7822d90e9d94f1b85343329a16baaf47bbbb3de1/yt_dlp_ejs-0.8.0.tar.gz",
+      "sha256": "d5fa1639f63b5c4af8d932495f60689d5370f1a095782c944f7f62a303eb104e",
+      "bytes": 96571,
+      "component": "yt-dlp-ejs",
+      "version": "0.8.0"
+    },
+    {
+      "file": "cffi-2.1.1.tar.gz",
+      "url": "https://files.pythonhosted.org/packages/9e/ef/008a1939e372c06329a3fce4279c02f328488f3526744906eeec3da7ad5f/cffi-2.1.1.tar.gz",
+      "sha256": "dd31f52ea1086513bb9df30f8fcee9b8918323ae067a3d5b78bc826a000712be",
+      "bytes": 530807,
+      "component": "cffi",
+      "version": "2.1.1"
+    },
+    {
+      "file": "curl_cffi-0.17.0.tar.gz",
+      "url": "https://files.pythonhosted.org/packages/96/4c/69074f9797d83a5401b3c6bc58c5de5aad6d1a085d0497b87a093a152e87/curl_cffi-0.17.0.tar.gz",
+      "sha256": "31ee8500d06d6502ce1ec0b7ded1c5aa8e8f3401bbe37ccd78d6153d859d8f3c",
+      "bytes": 282294,
+      "component": "curl-cffi",
+      "version": "0.17.0"
+    },
+    {
+      "file": "altgraph-0.17.5.tar.gz",
+      "url": "https://files.pythonhosted.org/packages/7e/f8/97fdf103f38fed6792a1601dbc16cc8aac56e7459a9fff08c812d8ae177a/altgraph-0.17.5.tar.gz",
+      "sha256": "c87b395dd12fabde9c99573a9749d67da8d29ef9de0125c7f536699b4a9bc9e7",
+      "bytes": 48428,
+      "component": "altgraph",
+      "version": "0.17.5"
+    },
+    {
+      "file": "macholib-1.16.4.tar.gz",
+      "url": "https://files.pythonhosted.org/packages/10/2f/97589876ea967487978071c9042518d28b958d87b17dceb7cdc1d881f963/macholib-1.16.4.tar.gz",
+      "sha256": "f408c93ab2e995cd2c46e34fe328b130404be143469e41bc366c807448979362",
+      "bytes": 59427,
+      "component": "macholib",
+      "version": "1.16.4"
+    },
+    {
+      "file": "packaging-26.3.tar.gz",
+      "url": "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz",
+      "sha256": "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79",
+      "bytes": 313412,
+      "component": "packaging",
+      "version": "26.3"
+    },
+    {
+      "file": "pefile-2024.8.26.tar.gz",
+      "url": "https://files.pythonhosted.org/packages/03/4f/2750f7f6f025a1507cd3b7218691671eecfd0bbebebe8b39aa0fe1d360b8/pefile-2024.8.26.tar.gz",
+      "sha256": "3ff6c5d8b43e8c37bb6e6dd5085658d658a7a0bdcd20b6a07b1fcfc1c4e9d632",
+      "bytes": 76008,
+      "component": "pefile",
+      "version": "2024.8.26"
+    },
+    {
+      "file": "pyinstaller-6.22.0.tar.gz",
+      "url": "https://files.pythonhosted.org/packages/05/03/669d06735cf57d7e2e5dfc3c2e1643554b34c559eff21449c58172ca0335/pyinstaller-6.22.0.tar.gz",
+      "sha256": "8b0166fff4583b374bbe7fa044bf03ddc33cab0f792a665807d96048e63f060e",
+      "bytes": 4072247,
+      "component": "pyinstaller",
+      "version": "6.22.0"
+    },
+    {
+      "file": "pyinstaller_hooks_contrib-2026.8.tar.gz",
+      "url": "https://files.pythonhosted.org/packages/c9/3b/fab1a12a21bf9223af012e5dd002b7d4265683d21d9fabbd0ccb347316e4/pyinstaller_hooks_contrib-2026.8.tar.gz",
+      "sha256": "4d825786ad7a9b7dbcc52d612748a34562fe273461bcfd88f4d549c594bbf8f9",
+      "bytes": 176955,
+      "component": "pyinstaller-hooks-contrib",
+      "version": "2026.8"
+    },
+    {
+      "file": "pywin32-ctypes-0.2.3.tar.gz",
+      "url": "https://files.pythonhosted.org/packages/85/9f/01a1a99704853cb63f253eea009390c88e7131c67e66a0a02099a8c917cb/pywin32-ctypes-0.2.3.tar.gz",
+      "sha256": "d162dc04946d704503b2edc4d55f3dba5c1d539ead017afa00142c38b9885755",
+      "bytes": 29471,
+      "component": "pywin32-ctypes",
+      "version": "0.2.3"
+    },
+    {
+      "file": "setuptools-84.2.1.tar.gz",
+      "url": "https://files.pythonhosted.org/packages/70/b3/c19426f783614d625699a4b247faf628ea9ab1db228674491767b417f9e1/setuptools-84.2.1.tar.gz",
+      "sha256": "3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc",
+      "bytes": 1230289,
+      "component": "setuptools",
+      "version": "84.2.1"
+    },
+    {
+      "file": "ffmpeg-38b88335f99e76ed89ff3c93f877fdefce736c13.tar.gz",
+      "url": "https://codeload.github.com/FFmpeg/FFmpeg/tar.gz/38b88335f99e76ed89ff3c93f877fdefce736c13",
+      "sha256": "2ae7e42343cfffb811d15cfe98b6d005f082595fcdf034d30a4ff90cfed9f9c6",
+      "bytes": 16894057
+    },
+    {
+      "file": "electron-v43.1.0.tar.gz",
+      "url": "https://codeload.github.com/electron/electron/tar.gz/v43.1.0",
+      "sha256": "1de5d00f715e38b8d0275e4097f3436e2b2e80f1ee598f16ea0018eae750ad74",
+      "bytes": 18951066
+    },
+    {
+      "file": "webworkify-webpack-24d1e719b4a6cac37a518b2bb10fe124527ef4ef.tar.gz",
+      "url": "https://codeload.github.com/xqq/webworkify-webpack/tar.gz/24d1e719b4a6cac37a518b2bb10fe124527ef4ef",
+      "sha256": "a07b5453556c91c920ad0a1e04360fe1b2d1e95ec16496410a7494c30da71314",
+      "bytes": 6133
+    },
+    {
+      "file": "electron-ffmpeg-ad41607c61898cf7150e0fb20fe4bbabd44922a3.tar.gz",
+      "url": "https://chromium.googlesource.com/chromium/third_party/ffmpeg/+archive/ad41607c61898cf7150e0fb20fe4bbabd44922a3.tar.gz",
+      "sha256": "06a88e57c57e5e118f97504c1c2e26b2b6c38cf346e9f6c971d932bdd557b941",
+      "component": "Electron embedded FFmpeg",
+      "revision": "ad41607c61898cf7150e0fb20fe4bbabd44922a3",
+      "bytes": 18438876
+    },
+    {
+      "file": "yt-dlp-Pyinstaller-Builds-5eb86b862d61adc3df0f44e6e0b815b7d74fa3f5.tar.gz",
+      "url": "https://codeload.github.com/yt-dlp/Pyinstaller-Builds/tar.gz/5eb86b862d61adc3df0f44e6e0b815b7d74fa3f5",
+      "sha256": "65fa1589e00923522b289ad4fbde68feca06850acd699e1a4764882b2734c582",
+      "bytes": 7782
+    },
+    {
+      "file": "yt-dlp-b77c9304e-build-source.tar.gz",
+      "url": "https://codeload.github.com/yt-dlp/yt-dlp/tar.gz/b77c9304e",
+      "sha256": "d178115fd7b238ca1f71f31abf58ac70473730b7ee15af83d0bce15d88c20c03",
+      "bytes": 3084580
+    },
+    {
+      "file": "yt-dlp-2026.10.29.232701.tar.gz",
+      "url": "https://github.com/yt-dlp/yt-dlp-nightly-builds/releases/download/2026.10.29.232701/yt-dlp.tar.gz",
+      "sha256": "5cef73220c22579f5b8486223a1c08cb83cbfa20838a216be700079a577ce62a",
+      "bytes": 6016405
+    },
+    {
+      "file": "cpython-3.14.10.tar.gz",
+      "url": "https://codeload.github.com/python/cpython/tar.gz/v3.14.10",
+      "sha256": "4fae8dc3af30ad4accf6dd20cbd6c80c7882900bb91684072a9ea3475768068c",
+      "bytes": 32260223
+    },
+    {
+      "file": "cpython-3.14.7.tar.gz",
+      "url": "https://codeload.github.com/python/cpython/tar.gz/v3.14.7",
+      "sha256": "23794c71dc5aa636ef2f6774270c3d48f755afaaa474fd3e0d49de8292b69dbb",
+      "bytes": 32003502
+    },
+    {
+      "file": "curl-impersonate-2.3.1.tar.gz",
+      "url": "https://codeload.github.com/lexiforest/curl-impersonate/tar.gz/v2.3.1",
+      "sha256": "7ba6eb87aefa6fb5c0974945e84783bf55faed0d08c70972e3f2807125264451",
+      "bytes": 268217
+    },
+    {
+      "file": "pyinstaller-70fc17210920bce17f4ab09bbf8104b0dbd45338.tar.gz",
+      "url": "https://codeload.github.com/pyinstaller/pyinstaller/tar.gz/70fc17210920bce17f4ab09bbf8104b0dbd45338",
+      "sha256": "587eb41e1087aeaf2a879b04db35b68bbe44b85f9227e263c873396806103540",
+      "bytes": 3617860
+    }
+  ]
+}

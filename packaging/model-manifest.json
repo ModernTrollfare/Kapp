@@ -1,0 +1,38 @@
+{
+  "name": "UVR-MDX-NET-Inst_HQ_3.onnx",
+  "sha256": "317554b07fe1ea5279a77f2b1520a41ea4b93432560c4ffd08792c30fddf9adc",
+  "source": "https://github.com/nomadkaraoke/python-audio-separator/releases/download/model-configs/UVR-MDX-NET-Inst_HQ_3.onnx",
+  "attribution": "Ultimate Vocal Remover (UVR), Anjok07, aufr33 and the UVR developers; MDX-Net architecture: KUIELab and Woosung Choi; python-audio-separator: Andrew Beveridge and contributors.",
+  "selection": "strong",
+  "alternatives": [
+    {
+      "name": "UVR_MDXNET_KARA_2.onnx",
+      "sha256": "bf32e15105a09c0f7dddd2b67346146334d6f3ecb399ed7638eba2ab07cbf5f4",
+      "source": "https://github.com/nomadkaraoke/python-audio-separator/releases/download/model-configs/UVR_MDXNET_KARA_2.onnx",
+      "attribution": "Ultimate Vocal Remover (UVR), Anjok07, aufr33 and the UVR developers; MDX-Net architecture: KUIELab and Woosung Choi; python-audio-separator: Andrew Beveridge and contributors.",
+      "selection": "standard",
+      "license": "MIT",
+      "licenseFile": "licenses/UVR-MIT.txt",
+      "copyright": "Copyright (c) 2022 Ultimate Vocal Remover",
+      "distribution": "bundled-unmodified",
+      "upstreamSource": "https://github.com/TRvlvr/model_repo/releases/download/all_public_uvr_models/UVR_MDXNET_KARA_2.onnx",
+      "licenseReferences": [
+        "https://github.com/Anjok07/ultimatevocalremovergui#license",
+        "https://github.com/Anjok07/ultimatevocalremovergui/blob/master/gui_data/constants.py",
+        "https://github.com/TRvlvr/application_data/blob/main/filelists/download_checks.json"
+      ]
+    }
+  ],
+  "license": "MIT",
+  "licenseFile": "licenses/UVR-MIT.txt",
+  "copyright": "Copyright (c) 2022 Ultimate Vocal Remover",
+  "distribution": "bundled-unmodified",
+  "upstreamSource": "https://github.com/TRvlvr/model_repo/releases/download/all_public_uvr_models/UVR-MDX-NET-Inst_HQ_3.onnx",
+  "licenseReferences": [
+    "https://github.com/Anjok07/ultimatevocalremovergui#license",
+    "https://github.com/Anjok07/ultimatevocalremovergui/blob/master/gui_data/constants.py",
+    "https://github.com/TRvlvr/application_data/blob/main/filelists/download_checks.json"
+  ],
+  "licenseBasis": "Applies the UVR project-wide MIT model statement and copyright notice to these public UVR models; no separate per-weight license notice is asserted.",
+  "licenseReviewedOn": "2026-11-15"
+}

@@ -1,0 +1,230 @@
+{
+  "name": "kapp",
+  "productName": "Kapp",
+  "version": "1.0.1",
+  "private": true,
+  "description": "Local karaoke playback app",
+  "author": "Kapp",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "electron": "electron .",
+    "build": "npm run typecheck",
+    "typecheck": "node --check electron/main.cjs && node --check electron/preload.cjs && node --check electron/mobile_gateway.cjs && node --check electron/runtime_provisioner.cjs && node --check frontend/control.js && node --check frontend/mobile.js && node --check scripts/capture_mobile_control.cjs && node --check scripts/smoke_mobile_gateway.cjs",
+    "test:e2e": "npm run typecheck",
+    "test:mobile-gateway": "node scripts/smoke_mobile_gateway.cjs",
+    "test:mobile-gateway-load": "node scripts/smoke_mobile_gateway.cjs --clients 20",
+    "test:mobile-visual": "electron scripts/capture_mobile_control.cjs",
+    "test:runtime-provisioning": "node scripts/smoke_runtime_provisioning.cjs",
+    "test:runtime-recovery": "node scripts/smoke_runtime_recovery.cjs",
+    "package:dir": "electron-builder --dir --win --x64",
+    "package:win": "electron-builder --win nsis --x64",
+    "package:mac:dir": "electron-builder --dir --mac --arm64",
+    "package:mac": "bash packaging/build_macos.sh"
+  },
+  "dependencies": {
+    "qrcode": "1.5.4"
+  },
+  "devDependencies": {
+    "electron": "43.1.0",
+    "electron-builder": "26.0.12"
+  },
+  "build": {
+    "appId": "app.kapp.desktop",
+    "productName": "Kapp",
+    "asar": true,
+    "artifactName": "Kapp Setup ${version}.${ext}",
+    "directories": {
+      "output": "dist",
+      "buildResources": "packaging/nsis"
+    },
+    "files": [
+      "electron/main.cjs",
+      "electron/preload.cjs",
+      "electron/mobile_gateway.cjs",
+      "electron/runtime_provisioner.cjs",
+      "node_modules/qrcode/lib/**/*",
+      "node_modules/qrcode/package.json",
+      "node_modules/dijkstrajs/dijkstra.js",
+      "node_modules/dijkstrajs/package.json",
+      "package.json",
+      "node_modules/qrcode/license",
+      "node_modules/dijkstrajs/LICENSE.md"
+    ],
+    "extraResources": [
+      {
+        "from": "frontend",
+        "to": "frontend",
+        "filter": [
+          "control.html",
+          "control.css",
+          "control.js",
+          "mobile.html",
+          "mobile.css",
+          "mobile.js"
+        ]
+      },
+      {
+        "from": "vendor/mpegts/1.8.0/mpegts.js",
+        "to": "frontend/mpegts.js"
+      },
+      {
+        "from": "assets/app-icon.png",
+        "to": "assets/app-icon.png"
+      },
+      {
+        "from": "assets/placeholder-icon.png",
+        "to": "assets/placeholder-icon.png"
+      },
+      {
+        "from": "assets/placeholder-note.svg",
+        "to": "assets/placeholder-note.svg"
+      },
+      {
+        "from": "packaging/default-config.json",
+        "to": "config/default-config.json"
+      },
+      {
+        "from": "karaoke_app",
+        "to": "backend-app/karaoke_app",
+        "filter": [
+          "**/*.py"
+        ]
+      },
+      {
+        "from": "packaging/runtime-bootstrap.json",
+        "to": "runtime-locks/runtime-bootstrap.json"
+      },
+      {
+        "from": "models/UVR_MDXNET_KARA_2.onnx",
+        "to": "models/UVR_MDXNET_KARA_2.onnx"
+      },
+      {
+        "from": "models/UVR-MDX-NET-Inst_HQ_3.onnx",
+        "to": "models/UVR-MDX-NET-Inst_HQ_3.onnx"
+      },
+      {
+        "from": "models/mdx_model_data.json",
+        "to": "models/mdx_model_data.json"
+      },
+      {
+        "from": "THIRD-PARTY-NOTICES.txt",
+        "to": "THIRD-PARTY-NOTICES.txt"
+      },
+      {
+        "from": "LICENSE",
+        "to": "LICENSE"
+      },
+      {
+        "from": "LICENSING.md",
+        "to": "LICENSING.md"
+      },
+      {
+        "from": "licenses",
+        "to": "licenses",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "packaging/model-manifest.json",
+        "to": "packaging/model-manifest.json"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/app-icon.ico",
+      "signAndEditExecutable": false,
+      "legalTrademarks": "Kapp",
+      "extraResources": [
+        {
+          "from": "assets/app-icon.ico",
+          "to": "assets/app-icon.ico"
+        },
+        {
+          "from": "packaging/locks/runtime-win-64.conda.lock",
+          "to": "runtime-locks/runtime-win-64.conda.lock"
+        },
+        {
+          "from": "packaging/locks/runtime-win-64.pip.lock",
+          "to": "runtime-locks/runtime-win-64.pip.lock"
+        },
+        {
+          "from": "packaging/stage/prerequisites/windows-x64/vc_redist.x64.exe",
+          "to": "prerequisites/vc_redist.x64.exe"
+        },
+        {
+          "from": "packaging/stage/native/win-x64",
+          "to": "native/win-x64"
+        },
+        {
+          "from": "packaging/stage/components/yt-dlp/yt-dlp.exe",
+          "to": "components/yt-dlp/yt-dlp.exe"
+        },
+        {
+          "from": "packaging/stage/compliance/win32-x64",
+          "to": "compliance"
+        }
+      ]
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "icon": "assets/app-icon.icns",
+      "category": "public.app-category.music",
+      "identity": null,
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "minimumSystemVersion": "13.0",
+      "extraResources": [
+        {
+          "from": "packaging/locks/runtime-osx-arm64.conda.lock",
+          "to": "runtime-locks/runtime-osx-arm64.conda.lock"
+        },
+        {
+          "from": "packaging/locks/runtime-osx-arm64.pip.lock",
+          "to": "runtime-locks/runtime-osx-arm64.pip.lock"
+        },
+        {
+          "from": "packaging/stage/native/mac-arm64",
+          "to": "native/mac-arm64"
+        },
+        {
+          "from": "packaging/stage/components/yt-dlp-macos",
+          "to": "components/yt-dlp"
+        },
+        {
+          "from": "packaging/stage/compliance/darwin-arm64",
+          "to": "compliance"
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": false,
+      "createStartMenuShortcut": true,
+      "createDesktopShortcut": true,
+      "runAfterFinish": true,
+      "license": "LICENSE",
+      "include": "packaging/nsis/installer.nsh",
+      "uninstallDisplayName": "Kapp"
+    },
+    "beforePack": "packaging/before_pack.cjs",
+    "afterPack": "packaging/after_pack.cjs"
+  },
+  "license": "GPL-3.0-or-later"
+}

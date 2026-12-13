@@ -1,0 +1,21 @@
+name: kapp-runtime
+channels:
+  - conda-forge
+platforms:
+  - win-64
+  - osx-arm64
+dependencies:
+  - python=3.12.13
+  - pip=26.1.2
+  - numpy=2.4.6
+  - scipy=1.18.0
+  - librosa=0.11.0
+  - mpmath=1.3.0
+  - pytorch=2.12.1=cpu*  # [win]
+  - pytorch=2.12.1  # [osx]
+  - torchvision=0.27.1=cpu*  # [win]
+  - torchvision=0.27.1  # [osx]
+  - pip:
+      - audio-separator==0.32.0
+      - onnxruntime-directml==1.24.4  # [win]
+      - onnxruntime==1.23.2  # [osx]

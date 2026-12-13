@@ -1,0 +1,102 @@
+Kapp Third-Party Notices
+========================
+
+Kapp's original source code and documentation are licensed under
+GPL-3.0-or-later. See LICENSE and LICENSING.md beside this file.
+Third-party components retain their respective licenses. This inventory
+identifies component origins; releases must include their required notices
+and corresponding source where applicable.
+
+Electron
+  Copyright OpenJS Foundation and Electron contributors.
+  MIT License. https://github.com/electron/electron
+
+electron-builder
+  Copyright LoopBack contributors.
+  MIT License. https://github.com/electron-userland/electron-builder
+
+qrcode 1.5.4
+  Copyright 2012 Ryan Day.
+  MIT License. https://github.com/soldair/node-qrcode
+
+micromamba
+  Copyright QuantStack and mamba contributors.
+  BSD 3-Clause License. https://github.com/mamba-org/mamba
+  Kapp downloads a pinned checksum-verified micromamba executable during the
+  first online runtime setup.
+
+FFmpeg
+  Copyright FFmpeg contributors.
+  Kapp builds its media executables without GPL or nonfree components, under
+  LGPL v2.1 or later. https://ffmpeg.org/
+  The macOS Python runtime lock also installs a separate GPL FFmpeg build.
+  Preserve the exact licenses and source obligations of both builds; do not
+  describe the entire runtime as LGPL-only.
+
+yt-dlp
+  Copyright yt-dlp contributors.
+  The original yt-dlp source carries the Unlicense. The bundled PyInstaller
+  release 2026.10.29.232701 is GPL-3.0-or-later with separate component
+  notices in licenses/yt-dlp-THIRD-PARTY.txt. https://github.com/yt-dlp/yt-dlp
+
+mpegts.js 1.8.0
+  Copyright xqq and mpegts.js contributors.
+  Apache License 2.0. The bundled build contains Kapp's multi-audio-track patch.
+  https://github.com/xqq/mpegts.js
+
+python-audio-separator
+  Copyright Andrew Beveridge and contributors.
+  MIT License. https://github.com/nomadkaraoke/python-audio-separator
+
+Ultimate Vocal Remover models (bundled unchanged)
+  UVR_MDXNET_KARA_2.onnx (standard)
+  UVR-MDX-NET-Inst_HQ_3.onnx (strong)
+  Copyright (c) 2022 Ultimate Vocal Remover.
+  MIT License; full text: licenses/UVR-MIT.txt beside this file.
+  Credit to UVR, Anjok07, aufr33 and the UVR developers; MDX-Net architecture
+  by KUIELab and Woosung Choi; python-audio-separator by Andrew Beveridge and
+  contributors. The weights retain MIT terms independently of Kapp's GPL.
+  Model origins, SHA-256 values and licensing references are recorded in
+  packaging/model-manifest.json, also included with the application.
+  https://github.com/Anjok07/ultimatevocalremovergui#license
+
+PyTorch
+  Copyright PyTorch contributors.
+  BSD-style license. https://github.com/pytorch/pytorch
+
+ONNX Runtime
+  Copyright Microsoft Corporation.
+  MIT License. https://github.com/microsoft/onnxruntime
+
+Microsoft Visual C++ Redistributable
+  Copyright Microsoft Corporation.
+  Distributed under the applicable Microsoft Visual Studio license terms.
+  https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist
+
+NumPy, SciPy, librosa, SoundFile, and their packaged dependencies
+  Copyright their respective contributors.
+  Their license metadata is installed from the exact conda and pip lock.
+
+The release archive identified in compliance/SOURCE-ACCESS.txt includes
+matching source and build instructions.
+
+Release notice files
+  licenses/ contains the full mpegts.js Apache-2.0 license and notices for
+  es6-promise, events, process, webworkify-webpack/webworkify, webpack,
+  qrcode, dijkstrajs, the UVR models, FFmpeg and the pinned yt-dlp build.
+  compliance/Electron-LICENSE and Electron-LICENSES.chromium.html preserve
+  the exact Electron distribution's notices.
+  compliance/SOURCE-ACCESS.txt identifies the matching source archive.
+
+dijkstrajs 1.0.3
+  Copyright (C) 2008 Wyatt Baldwin. MIT; licenses/dijkstrajs-NOTICE.txt
+  and licenses/dijkstrajs-MIT.txt.
+
+Embedded mpegts.js modules
+  es6-promise 4.2.8: Yehuda Katz, Tom Dale, Stefan Penner and contributors.
+  events 3.3.0: Joyent, Inc. and other Node contributors.
+  process 0.11.10: Roman Shtylman and contributors.
+  webworkify-webpack 2.1.5: Boris Sirota and contributors; xqq fork.
+  webworkify: James Halliday. webpack 4.47.0 runtime: Tobias Koppers.
+  Each retains MIT terms; see the separate license texts in licenses/.
+  Patched-file inventory: vendor/mpegts/1.8.0-patched-src/KAPP-CHANGES.md.

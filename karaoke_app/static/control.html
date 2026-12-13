@@ -1,0 +1,120 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Karaoke Control</title>
+  <link rel="stylesheet" href="/static/control.css?v={{CONTROL_CACHE_BUSTER}}">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="playback-pane" aria-label="Playback">
+      <div class="player-stage">
+        <section class="player">
+          <video id="browserPlayer" controls playsinline></video>
+        </section>
+        <div class="player-bar">
+          <div id="playerStatus" class="player-status">Browser player idle.</div>
+          <button id="playerRetryBtn">Reconnect</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="sidebar" aria-label="Playback controls">
+      <div class="sidebar-top">
+        <h1>Karaoke Control</h1>
+        <div id="statePill" class="status-pill">Idle</div>
+      </div>
+
+      <section class="now-playing">
+        <p class="eyebrow">Now Playing</p>
+        <div class="current-actions">
+          <div>
+            <div id="nowTitle" class="media-title">No song loaded</div>
+            <div id="nowPerformer" class="media-performer">Paste a URL to begin</div>
+          </div>
+          <button id="skipBtn" class="icon-button" title="Skip to next song" aria-label="Skip to next song">Next</button>
+        </div>
+        <div id="artwork" class="artwork" aria-label="Current media thumbnail">K</div>
+        <div class="progress-row">
+          <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+          <div class="time-row">
+            <span id="elapsedTime">0:00</span>
+            <span id="duration">-</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="audio-toggle" aria-label="Playback audio">
+        <div class="control-label">Playback Audio</div>
+        <div class="segmented" role="group" aria-label="Playback audio mode">
+          <button id="cleanedAudioBtn" type="button" class="active">Cleaned</button>
+          <button id="originalAudioBtn" type="button">Original</button>
+        </div>
+        <select id="audioMode" class="sr-only" aria-label="Playback Audio">
+          <option value="cleaned">Cleaned / no vocals</option>
+          <option value="original">Original vocals</option>
+        </select>
+      </section>
+
+      <section class="playlist">
+        <div class="playlist-header">
+          <h2>Playlist</h2>
+          <span id="queueCount" class="queue-count">0 queued</span>
+        </div>
+        <ul class="queue-list" id="queueList"></ul>
+        <div class="random-row" title="Random play is planned for a later milestone.">
+          <span>Random play</span>
+          <span class="switch" aria-hidden="true"></span>
+        </div>
+        <div class="url-add">
+          <input id="urlInput" type="url" value="https://www.youtube.com/watch?v=AEVaK0e1kTE" aria-label="Media URL" placeholder="Paste URL">
+          <button id="queueBtn" title="Add to queue" aria-label="Add to queue">+</button>
+        </div>
+        <div class="secondary-controls">
+          <button id="startBtn" class="primary">Start Now</button>
+          <button id="stopBtn" class="danger" disabled>Stop</button>
+          <button id="clearQueueBtn">Clear Queue</button>
+          <button id="debugBtn" type="button">Debug</button>
+        </div>
+        <label class="option-row"><input id="launchVlc" type="checkbox"> Also launch VLC</label>
+        <label class="option-row"><input id="vlcFullscreen" type="checkbox" checked> VLC fullscreen</label>
+      </section>
+
+      <button id="debugFloatBtn" class="debug-button" type="button" title="Debug statistics" aria-label="Debug statistics">DBG</button>
+    </aside>
+
+    <div id="debugBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="debugTitle">
+      <section class="debug-modal">
+        <div class="debug-header">
+          <h2 id="debugTitle">Debug Statistics</h2>
+          <button id="debugCloseBtn" class="debug-close" type="button" aria-label="Close debug statistics">x</button>
+        </div>
+        <section class="debug-grid" id="metrics">
+          <div class="metric"><div class="label">Source</div><div class="value" id="sourceTitle">-</div></div>
+          <div class="metric"><div class="label">Duration</div><div class="value" id="debugDuration">-</div></div>
+          <div class="metric"><div class="label">Windows</div><div class="value" id="windows">0</div></div>
+          <div class="metric"><div class="label">Underruns</div><div class="value" id="underruns">0</div></div>
+          <div class="metric"><div class="label">Last Inference</div><div class="value" id="lastInference">-</div></div>
+          <div class="metric"><div class="label">Average Inference</div><div class="value" id="avgInference">-</div></div>
+          <div class="metric"><div class="label">Output Queue</div><div class="value" id="outQueue">0</div></div>
+          <div class="metric"><div class="label">Input Queue</div><div class="value" id="inQueue">0</div></div>
+          <div class="metric"><div class="label">Muxer</div><div class="value" id="muxer">-</div></div>
+          <div class="metric"><div class="label">Formats</div><div class="value" id="formats">-</div></div>
+          <div class="metric"><div class="label">Audio Tracks</div><div class="value" id="tracks">-</div></div>
+          <div class="metric"><div class="label">Model</div><div class="value" id="model">-</div></div>
+          <div class="metric"><div class="label">Resolve</div><div class="value" id="resolve">-</div></div>
+          <div class="metric"><div class="label">Warmup</div><div class="value" id="warmup">-</div></div>
+          <div class="metric"><div class="label">Output Bytes</div><div class="value" id="bytes">0</div></div>
+          <div class="metric"><div class="label">Warnings / Failures</div><div class="value" id="warnings">0 / 0</div></div>
+          <div class="wide"><div class="label">Stream URL</div><div class="value" id="streamUrl">-</div></div>
+          <div class="wide"><div class="label">Status URL</div><div class="value" id="statusUrl">-</div></div>
+          <div class="wide"><div class="label">Error</div><div class="value error-text" id="error">-</div></div>
+        </section>
+      </section>
+    </div>
+  </main>
+  <script src="/vendor/mpegts/1.8.0/mpegts.js?v={{MPEGTS_CACHE_BUSTER}}"></script>
+  <script src="/static/control.js?v={{CONTROL_CACHE_BUSTER}}"></script>
+</body>
+</html>

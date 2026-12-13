@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src http://127.0.0.1:*; img-src 'self' data: https:; media-src blob: http://127.0.0.1:*; style-src 'self'; script-src 'self'">
+  <title>Kapp</title>
+  <link rel="stylesheet" href="./control.css">
+</head>
+<body>
+  <div id="loadingScreen" class="loading-screen">
+    <div class="loading-card">
+      <div class="spinner" aria-hidden="true"></div>
+      <div>
+        <h1 id="loadingTitle">Preparing Karaoke</h1>
+        <p id="loadingMessage">Starting Up</p>
+      </div>
+    </div>
+  </div>
+
+  <main class="app-shell">
+    <section class="playback-pane" aria-label="Playback">
+      <video id="browserPlayer" playsinline disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback"></video>
+      <div id="audioOnlyArtwork" class="audio-only-artwork hidden" aria-hidden="true">
+        <div id="audioOnlyBackdrop" class="audio-only-backdrop"></div>
+        <img id="audioOnlyImage" class="audio-only-image" alt="">
+        <span class="playback-cover-spinner" aria-hidden="true"></span>
+      </div>
+      <div id="lyricsOverlay" class="lyrics-overlay hidden" aria-live="polite">
+        <div id="lyricsCurrent" class="lyrics-current"></div>
+        <div id="lyricsNext" class="lyrics-next"></div>
+      </div>
+      <button id="playerToast" class="player-toast" type="button" aria-live="polite" aria-hidden="true">
+        <span id="playerToastIcon" class="player-toast-icon" aria-hidden="true">i</span>
+        <span id="playerToastMessage"></span>
+        <span class="player-toast-spinner" aria-hidden="true"></span>
+      </button>
+    </section>
+
+    <aside id="playbackSidebar" class="sidebar" aria-label="Playback controls">
+      <section class="now-playing">
+        <div id="artwork" class="artwork placeholder" aria-label="Current media thumbnail"></div>
+        <button id="skipBtn" class="skip-button" type="button" title="Skip to next song" aria-label="Skip to next song">⏭</button>
+        <button id="reloadBtn" class="reload-button" type="button" title="Reload current track" aria-label="Reload current track">&#x27F2;</button>
+        <div class="song-copy">
+          <div id="nowTitle" class="media-title"><span id="nowTitleText" class="media-title-text">No song loaded</span></div>
+          <div id="nowPerformer" class="media-performer">Paste a URL to begin</div>
+        </div>
+        <div class="progress-row">
+          <div class="time-row">
+            <span id="elapsedTime">0:00</span>
+            <span id="duration">-</span>
+          </div>
+          <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+        </div>
+        <button id="pauseBtn" class="pause-button" type="button" title="Pause playback" aria-label="Pause playback">
+          <span id="pauseGlyph" class="pause-glyph" aria-hidden="true">&#x23F8;</span>
+        </button>
+      </section>
+
+      <section class="mode-toggles" aria-label="Playback options">
+        <button id="originalVocalToggle" class="toggle-row" type="button" aria-pressed="false" title="Toggle original vocals.">
+          <span>Original vocal</span>
+          <span class="switch" aria-hidden="true"></span>
+        </button>
+        <button id="lyricsToggle" class="toggle-row" type="button" aria-pressed="true" title="Toggle lyrics on screen.">
+          <span>Lyrics</span>
+          <span class="switch" aria-hidden="true"></span>
+        </button>
+        <select id="audioMode" class="sr-only" aria-label="Playback Audio">
+          <option value="cleaned">Cleaned / no vocals</option>
+          <option value="original">Original vocals</option>
+        </select>
+      </section>
+
+      <section class="playlist">
+        <div class="playlist-header">
+          <h2>Playlist</h2>
+          <button id="randomToggle" class="random-row" type="button" aria-pressed="false" title="Toggle random playlist order.">
+            <span>Random</span>
+            <span class="switch" aria-hidden="true"></span>
+          </button>
+        </div>
+        <ul class="queue-list" id="queueList"></ul>
+        <button id="playlistToast" class="playlist-toast" type="button" aria-live="polite" aria-hidden="true">
+          <span class="toast-icon" aria-hidden="true"><span id="playlistToastGlyph">i</span></span>
+          <span id="playlistToastMessage"></span>
+        </button>
+      </section>
+
+      <section class="url-add" aria-label="Add media URL">
+        <input id="urlInput" type="url" aria-label="Media URL" placeholder="Queue track ...">
+        <button id="queueBtn" title="Add to queue" aria-label="Add to queue">
+          <span class="queue-add-glyph" aria-hidden="true">+</span>
+          <span class="queue-add-spinner" aria-hidden="true"></span>
+        </button>
+      </section>
+
+      <section class="bottom-controls" aria-label="Session controls">
+        <button id="clearQueueBtn" type="button">Clear queue</button>
+      </section>
+      <button id="debugBtn" class="debug-affordance" type="button" title="Open diagnostics" aria-label="Open diagnostics">⚙</button>
+
+      <button id="themeBtn" class="theme-affordance" type="button" title="Use dark appearance" aria-label="Use dark appearance" aria-pressed="false">
+        <span class="theme-glyph" aria-hidden="true">&#x23FE;</span>
+      </button>
+
+      <button id="mobilePortalBtn" class="mobile-affordance" type="button" title="Connect a phone" aria-label="Connect a phone">
+        <svg class="mobile-qr-glyph" viewBox="0 0 16 16" aria-hidden="true">
+          <path fill="currentColor" fill-rule="evenodd" d="M1 1h6v6H1V1Zm2 2v2h2V3H3Zm6-2h6v6H9V1Zm2 2v2h2V3h-2ZM1 9h6v6H1V9Zm2 2v2h2v-2H3Z"/>
+          <path fill="currentColor" d="M9 9h2v2H9V9Zm4 0h2v4h-2V9Zm-4 4h4v2H9v-2Z"/>
+        </svg>
+      </button>
+
+      <input id="launchVlc" class="sr-only" type="checkbox">
+      <input id="vlcFullscreen" class="sr-only" type="checkbox" checked>
+    </aside>
+
+    <button
+      id="sidebarToggle"
+      class="sidebar-toggle"
+      type="button"
+      aria-controls="playbackSidebar"
+      aria-expanded="true"
+      title="Hide playback controls"
+      aria-label="Hide playback controls"
+    >
+      <span id="sidebarToggleGlyph" aria-hidden="true">&#x21A6;</span>
+    </button>
+
+    <div id="debugBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="debugTitle">
+      <section class="debug-modal">
+        <div class="debug-header">
+          <div class="debug-top-row">
+            <h2 id="debugTitle">Debug Statistics</h2>
+            <label class="debug-channel" for="ytDlpChannel">
+              <span>yt-dlp channel</span>
+              <select id="ytDlpChannel">
+                <option value="nightly">Nightly edge</option>
+                <option value="stable">Latest tagged</option>
+              </select>
+            </label>
+            <label class="debug-channel" for="vocalRemovalModel">
+              <span>Vocal removal model</span>
+              <select id="vocalRemovalModel">
+                <option value="strong">Strong</option>
+                <option value="standard">Standard</option>
+              </select>
+            </label>
+            <button id="debugCloseBtn" class="debug-close" type="button" aria-label="Close debug statistics">x</button>
+          </div>
+          <div class="debug-actions">
+            <button id="showConfigBtn" class="debug-action" type="button">Show config file</button>
+            <button id="exportDiagnosticsBtn" class="debug-action" type="button">Export diagnostics</button>
+            <button id="thirdPartyBtn" class="debug-action" type="button">Third-party notices</button>
+            <button id="ytDlpUpdateBtn" class="debug-action" type="button">Check yt-dlp</button>
+            <button id="playerRetryBtn" class="debug-action" type="button">Reconnect Player</button>
+            <button id="debugStopBtn" class="debug-action" type="button" disabled>Stop Session</button>
+          </div>
+        </div>
+        <div id="configRestartNotice" class="debug-restart-notice" role="alert" hidden></div>
+        <section class="debug-grid" id="metrics">
+          <div class="metric"><div class="label">App</div><div class="value" id="appState">-</div></div>
+          <div class="metric"><div class="label">Session</div><div class="value" id="sessionState">Idle</div></div>
+          <div class="metric"><div class="label">Recovery</div><div class="value" id="recoveryStatus">Idle</div></div>
+          <div class="metric"><div class="label">Source</div><div class="value" id="sourceTitle">-</div></div>
+          <div class="metric"><div class="label">Duration</div><div class="value" id="debugDuration">-</div></div>
+          <div class="metric"><div class="label">Windows</div><div class="value" id="windows">0</div></div>
+          <div class="metric"><div class="label">Underruns</div><div class="value" id="underruns">0</div></div>
+          <div class="metric"><div class="label">Last Inference</div><div class="value" id="lastInference">-</div></div>
+          <div class="metric"><div class="label">Average Inference</div><div class="value" id="avgInference">-</div></div>
+          <div class="metric"><div class="label">Output Queue</div><div class="value" id="outQueue">0</div></div>
+          <div class="metric"><div class="label">Input Queue</div><div class="value" id="inQueue">0</div></div>
+          <div class="metric"><div class="label">Muxer</div><div class="value" id="muxer">-</div></div>
+          <div class="metric"><div class="label">Formats</div><div class="value" id="formats">-</div></div>
+          <div class="metric"><div class="label">Audio Tracks</div><div class="value" id="tracks">-</div></div>
+          <div class="metric model-metric"><div class="label">Model</div><div class="value" id="model">-</div></div>
+          <div class="metric"><div class="label">Warmup</div><div class="value" id="warmup">-</div></div>
+          <div class="metric"><div class="label">Lyrics</div><div class="value" id="lyricsStatus">-</div></div>
+          <div class="metric"><div class="label">Lyrics Lookup</div><div class="value" id="lyricsLatency">-</div></div>
+          <div class="wide"><div class="label">Player Status</div><div class="value" id="playerStatus">Browser player idle.</div></div>
+          <div class="wide"><div class="label">Stream URL</div><div class="value" id="streamUrl">-</div></div>
+          <div class="wide"><div class="label">Status URL</div><div class="value" id="statusUrl">-</div></div>
+          <div class="wide"><div class="label">Error</div><div class="value error-text" id="error">-</div></div>
+        </section>
+      </section>
+    </div>
+
+    <div id="mobilePortalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="mobilePortalTitle">
+      <section class="mobile-portal-modal">
+        <header class="mobile-portal-header">
+          <div>
+            <h2 id="mobilePortalTitle">Connect a phone</h2>
+            <p>Scan from a phone on the same private network.</p>
+          </div>
+          <button id="mobilePortalCloseBtn" class="debug-close" type="button" aria-label="Close phone pairing">x</button>
+        </header>
+        <label class="mobile-adapter-label" for="mobileAdapter">Network</label>
+        <select id="mobileAdapter" class="mobile-adapter"></select>
+        <div id="mobilePairingContent" class="mobile-pairing-content" hidden>
+          <img id="mobileQrCode" class="mobile-qr-code" alt="QR code for the Kapp mobile portal">
+          <p id="mobilePortalUrl" class="mobile-portal-url"></p>
+          <p id="mobilePairingExpiry" class="mobile-pairing-expiry"></p>
+        </div>
+        <p id="mobilePairingError" class="mobile-pairing-error" role="alert"></p>
+      </section>
+    </div>
+  </main>
+  <script src="./mpegts.js"></script>
+  <script src="./control.js"></script>
+</body>
+</html>

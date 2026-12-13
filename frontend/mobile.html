@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data: https:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'">
+  <title>Kapp Mobile</title>
+  <link rel="stylesheet" href="./mobile.css">
+</head>
+<body>
+  <main class="mobile-shell">
+    <header class="app-header">
+      <h1>Kapp</h1>
+      <div id="connectionState" class="connection-state" role="status">
+        <span class="connection-dot" aria-hidden="true"></span>
+        <span id="connectionLabel">Connecting</span>
+      </div>
+    </header>
+
+    <section id="currentPage" class="tab-page active" data-page="current" aria-labelledby="currentTab">
+      <div class="current-content">
+        <div id="mobileArtwork" class="current-artwork placeholder" role="img" aria-label="Current track artwork"></div>
+        <div class="current-copy">
+          <div class="mobile-title-viewport"><h2 id="mobileTitle">No song loaded</h2></div>
+          <p id="mobilePerformer">Add a URL from Playlist to begin</p>
+        </div>
+
+        <div class="mobile-progress" aria-label="Playback progress">
+          <div class="time-row"><span id="mobileElapsed">0:00</span><span id="mobileDuration">-</span></div>
+          <div class="progress-track"><div id="mobileProgressFill" class="progress-fill"></div></div>
+        </div>
+
+        <div class="playback-controls" aria-label="Playback controls">
+          <button id="mobilePause" class="round-control" type="button" aria-label="Pause playback" title="Pause playback"><span id="mobilePauseGlyph" class="playback-glyph" aria-hidden="true">&#x23F8;&#xFE0E;</span></button>
+          <button id="mobileSkip" class="round-control" type="button" aria-label="Skip to next track" title="Skip to next track"><span class="playback-glyph" aria-hidden="true">&#x23ED;&#xFE0E;</span></button>
+          <button id="mobileReload" class="round-control" type="button" aria-label="Reload current track" title="Reload current track">&#x27F2;</button>
+        </div>
+
+        <div class="preference-list">
+          <button id="mobileOriginalVocal" class="preference-row" type="button" aria-pressed="false">
+            <span>Original vocal</span><span class="switch" aria-hidden="true"></span>
+          </button>
+          <button id="mobilePlayerLyrics" class="preference-row" type="button" aria-pressed="true">
+            <span>Lyrics on player</span><span class="switch" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="playlistPage" class="tab-page" data-page="playlist" aria-labelledby="playlistTab" hidden>
+      <div class="page-heading">
+        <h2>Playlist</h2>
+        <button id="mobileRandom" class="compact-toggle" type="button" aria-pressed="false">
+          <span>Random</span><span class="switch" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="playlist-content">
+        <ul id="mobileQueue" class="mobile-queue" aria-live="polite"></ul>
+        <div id="mobilePlaylistToast" class="mobile-toast" role="status" aria-hidden="true">
+          <span id="mobileToastIcon" class="toast-icon" aria-hidden="true">i</span>
+          <span id="mobileToastMessage"></span>
+        </div>
+        <form id="mobileQueueForm" class="queue-form">
+          <input id="mobileUrl" type="url" aria-label="Track URL" placeholder="Queue track URL..." autocomplete="off" required>
+          <button id="mobileAdd" type="submit" aria-label="Add track" title="Add track">
+            <span class="add-glyph" aria-hidden="true">+</span><span class="button-spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+        <button id="mobileClearQueue" class="quiet-button" type="button">Clear queue</button>
+      </div>
+    </section>
+
+    <section id="lyricsPage" class="tab-page" data-page="lyrics" aria-labelledby="lyricsTab" hidden>
+      <div class="lyrics-heading">
+        <div><h2>Lyrics</h2><p id="lyricsTrackLabel">No active track</p></div>
+        <button id="lyricsRetry" class="quiet-button" type="button">Search again</button>
+      </div>
+      <div id="mobileLyricsState" class="lyrics-state" aria-live="polite">
+        <div class="lyrics-state-spinner" aria-hidden="true"></div>
+        <strong id="lyricsStateTitle">Nothing playing</strong>
+        <p id="lyricsStateMessage">Lyrics will be searched independently when a track starts.</p>
+      </div>
+      <article id="mobileLyricsText" class="lyrics-text" hidden></article>
+      <div class="lyrics-source">
+        <span id="lyricsSourceLabel">No source matched</span>
+        <a id="geniusLink" href="https://genius.com/" target="_blank" rel="noreferrer" hidden>Open Genius result <span aria-hidden="true">&#x2197;</span></a>
+      </div>
+    </section>
+
+    <button id="mobileToast" class="global-toast" type="button" aria-live="polite" aria-hidden="true">
+      <span id="globalToastIcon" class="toast-icon" aria-hidden="true">i</span>
+      <span id="globalToastMessage"></span>
+    </button>
+
+    <nav class="tab-bar" aria-label="Mobile control pages">
+      <button id="currentTab" class="tab-button active" type="button" data-target="current" aria-current="page"><span aria-hidden="true">&#x25B6;</span><span>Current</span></button>
+      <button id="playlistTab" class="tab-button" type="button" data-target="playlist"><span aria-hidden="true">&#x2637;</span><span>Playlist</span></button>
+      <button id="lyricsTab" class="tab-button" type="button" data-target="lyrics"><span class="text-icon" aria-hidden="true">Aa</span><span>Lyrics</span></button>
+    </nav>
+  </main>
+  <script src="./mobile.js"></script>
+</body>
+</html>

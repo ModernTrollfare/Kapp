@@ -277,7 +277,7 @@ before staging.
 
 ### Windows release limits
 
-- The installer is unsigned and intended only for invited alpha testers.
+- The public Windows x64 alpha installer is unsigned. Windows may show a publisher warning.
 - First setup requires access to GitHub, conda-forge, and the pinned Python
   wheel URLs recorded in the lock.
 - The installer itself must not exceed 1 GB.

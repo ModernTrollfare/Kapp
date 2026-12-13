@@ -5,6 +5,12 @@ playback, original/processed audio switching, a queue, and phone controls over
 a trusted local network. Processing runs on the computer; online sources and
 first-run runtime provisioning require network access.
 
+[Explore Kapp](https://moderntrollfare.github.io/Kapp/) · [Windows alpha and matching source](https://github.com/ModernTrollfare/Kapp/releases/tag/v1.0.1)
+
+The unsigned Windows x64 installer includes both vocal removal models.
+Stay online during installation and first launch while Kapp sets up the
+local runtime. Lyrics availability varies by track.
+
 ## Build from source
 
 See the [build and model guide](docs/building.md) for prerequisites, model files,

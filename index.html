@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapp • Free karaoke for Windows with phone controls</title>
+<meta name="description" content="Play a video, remove vocals on your computer and let friends queue songs from their phones. Kapp is a free, open-source karaoke app.">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ice:#b0ffe5;--sub:#c1c4d9;--rule:#35364a}
+body{margin:0;background:#10111a;color:#faf9ff;font:17px/1.55 system-ui,sans-serif}
+main,header,footer{width:min(1120px,90%);margin:auto}
+header,footer,nav,.links{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;flex-wrap:wrap}
+header,footer{padding:24px 0;font-size:15px}
+header{border-bottom:1px solid var(--rule)}
+strong{font-size:25px;letter-spacing:-1px;display:flex;gap:10px;align-items:center}
+a{color:var(--ice);text-underline-offset:4px}
+nav a{color:white;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:4%;padding:52px 0}
+h1,h2,h3{line-height:1.06;letter-spacing:-.05em;margin:0;text-wrap:balance}
+h1{font-size:clamp(54px,6.45vw,84px)}
+h1 span{color:var(--ice)}
+h2{font-size:clamp(36px,4vw,54px)}
+h3{font-size:25px;letter-spacing:-.03em}
+p{color:var(--sub);max-width:60ch}
+.lead{font-size:clamp(18px,1.55vw,21px);margin:26px 0 32px;max-width:45ch}
+.kicker,b{color:var(--ice);font-size:13px;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
+.kicker{margin-bottom:18px}
+.links{justify-content:flex-start}
+.downloads{gap:12px 22px}
+.version{font-size:14px;margin:12px 0 0;color:var(--sub)}
+.guide{font-size:16px}
+details{margin:22px 0 0;color:var(--sub);font-size:15px}
+summary{cursor:pointer;color:var(--ice);font-weight:600}
+code{display:block;overflow-wrap:anywhere;color:#fff;font-size:14px;margin:8px 0}
+.start{background:var(--ice);color:#10111a;padding:13px 24px;border-radius:100px;font-weight:700;text-decoration:none}
+.start:hover{background:white}
+figure{margin:0;display:grid;justify-items:center;gap:16px;padding:26px 10px 18px;border-radius:32px;background:radial-gradient(ellipse at 70% 18%,#9488ff 0,transparent 58%),radial-gradient(ellipse at bottom left,#26798b,transparent 68%),#353064}
+figure img{width:min(220px,80%);height:auto;border:6px solid #090913;border-radius:30px;box-shadow:0 22px 52px #08071f77;display:block}
+figcaption{font-size:13px;font-weight:600;text-align:center}
+.buttons{display:flex;justify-content:center;gap:2px;background:#111224dd;border-radius:40px;padding:4px;margin-top:8px}
+button{font:inherit;cursor:pointer;padding:10px 16px;border-radius:32px;border:0;min-height:44px;background:none;color:white}
+button[aria-pressed=true]{background:var(--ice);color:#10111a}
+:focus-visible{outline:3px solid #ffbf4e;outline-offset:3px}
+.steps,#setup{border-top:1px solid var(--rule);padding:56px 0}
+ol{display:grid;grid-template-columns:repeat(3,1fr);gap:38px;list-style:none;padding:0;margin:42px 0 0}
+b{display:block;margin-bottom:16px}
+#setup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:5%}
+#setup p:first-child{margin-top:0}
+footer{border-top:1px solid var(--rule);color:var(--sub)}
+@media(max-width:780px){
+.hero,ol,#setup{display:block}
+.hero{padding:38px 0}
+h1{font-size:clamp(35px,11.3vw,64px)}
+.downloads{align-items:flex-start;flex-direction:column}
+.start{font-size:16px;padding:12px 19px}
+figure{margin-top:34px}
+figure img{width:196px}
+li,#setup h2{margin-bottom:32px}
+header,nav{gap:12px}
+nav{font-size:14px}
+button{padding:9px 12px}
+.steps,#setup{padding:36px 0}
+}
+</style>
+</head>
+<body>
+<header>
+<strong><svg width="34" height="32" viewBox="0 0 34 32" aria-hidden="true"><path d="M3 13v6m7-13v20m7-23v26m7-20v14m7-10v6" fill="none" stroke="#b0ffe5" stroke-width="4" stroke-linecap="round"/></svg>Kapp</strong>
+<nav><a href="#how">How it works</a><a href="https://github.com/ModernTrollfare/Kapp">GitHub ↗</a></nav>
+</header>
+<main>
+<section class="hero">
+<div>
+<div class="kicker">Free &amp; open-source karaoke</div>
+<h1>Keep the music.<br><span>Take the lead.</span></h1>
+<p class="lead">Sing along to a video with the lead vocal turned down. Kapp separates the vocals on your PC while friends queue songs from their phones.</p>
+<div class="links downloads"><a class="start" href="https://github.com/ModernTrollfare/Kapp/releases/download/v1.0.1/Kapp.Setup.1.0.1.exe">Download for Windows ↓</a><a href="https://github.com/ModernTrollfare/Kapp/releases/download/v1.0.1/Kapp-1.0.1-win32-x64-sources.tar.gz">Matching source ↓</a></div>
+<p class="version">v1.0.1 Alpha · Windows x64 · 259 MB · Unsigned</p>
+<p class="guide"><a href="#setup">Setup &amp; checksums</a> &nbsp;·&nbsp; <a href="https://github.com/ModernTrollfare/Kapp/releases/tag/v1.0.1">Release notes</a></p>
+</div>
+<figure>
+<img id="screen" src="current.png" alt="Kapp phone controls with pause, skip, original vocal and lyrics switches" width="390" height="844">
+<figcaption>Phone controls · Demo screens
+<div class="buttons" role="group" aria-label="Choose a phone screenshot">
+<button data-screen="current" aria-pressed="true">Current</button>
+<button data-screen="playlist" aria-pressed="false">Playlist</button>
+<button data-screen="lyrics" aria-pressed="false">Lyrics</button>
+</div></figcaption>
+</figure>
+</section>
+<section class="steps" id="how">
+<h2>From link to singalong</h2>
+<ol>
+<li><b>01 / Queue</b><h3>Pick a track</h3><p>Paste a supported media URL into Kapp on your computer and press +. Use media you have permission to access and process.</p></li>
+<li><b>02 / Sing</b><h3>Choose your mix</h3><p>Leave Original vocal off to hear the backing track. Switch it on to hear the singer again. Kapp can use your GPU for separation.</p></li>
+<li><b>03 / Share</b><h3>Pass the controls</h3><p>Choose Connect a phone and scan the QR code on the same trusted network. Pause, queue the next song or follow lyrics when available.</p></li>
+</ol>
+</section>
+<section id="setup">
+<h2>Before you sing</h2>
+<div><p>Run the Windows x64 installer, then open Kapp. Both vocal removal models are included. Stay online during installation and first launch while Kapp sets up its runtime. This can take several minutes.</p>
+<p>This alpha is unsigned. Windows may show a publisher warning. Online media needs an internet connection, and lyrics are available for some tracks only.</p>
+<p>Prefer to build it yourself? The <a href="https://github.com/ModernTrollfare/Kapp/blob/main/docs/building.md">build guide</a> covers Windows and Apple Silicon Macs. The current installer is for Windows only.</p>
+<details><summary>Verify the v1.0.1 downloads</summary>
+<p>In PowerShell, open your download folder and run</p>
+<code>Get-FileHash .\Kapp.Setup.1.0.1.exe -Algorithm SHA256</code>
+<p>Compare the result with the installer SHA-256 below.</p>
+<code>7f4284f78bba7d5445f154ee009e17e1055c448e3737b9693c1f701b66aa2b7d</code>
+<p>For the matching source archive, use the <a href="https://github.com/ModernTrollfare/Kapp/releases/download/v1.0.1/Kapp-1.0.1-win32-x64-sources.tar.gz.sha256">source checksum file</a>.</p></details></div>
+</section>
+</main>
+<footer><span>Kapp · GPL-3.0-or-later</span><a href="https://github.com/ModernTrollfare/Kapp/blob/main/LICENSING.md">Licenses and credits</a></footer>
+<script>
+const descriptions={current:document.querySelector('#screen').alt,playlist:'Phone playlist showing two songs and a field for a new track URL',lyrics:'Phone lyrics screen with sample text'};
+const screenImage=document.querySelector('#screen');
+const controls=document.querySelectorAll('[data-screen]');
+for(const control of controls)control.addEventListener('click',()=>{
+  const key=control.dataset.screen;
+  screenImage.src=key+'.png';
+  screenImage.alt=descriptions[key];
+  for(const item of controls)item.setAttribute('aria-pressed',String(item===control));
+});
+</script>
+</body>
+</html>
